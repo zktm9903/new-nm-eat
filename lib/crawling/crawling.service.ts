@@ -30,11 +30,12 @@ export class CrawlingService {
       const descriptionHtml =
         $(element).find('.menu_desc').html()?.trim() || '';
 
+      // .menu_desc 는 "반찬<br>소개문구" 구조 — <br>을 ", "로 바꿔 전부 저장 (빈 줄은 제외)
       const description = descriptionHtml
-        .replaceAll('\n', '')
         .replaceAll(/&amp;/g, '&')
-        .split('<br>')
-        .slice(0, -2)
+        .split(/<br\s*\/?>/)
+        .map((line) => line.replace(/\s+/g, ' ').trim())
+        .filter(Boolean)
         .join(', ');
       const caloriesText = $(element).find('.menu_cal').text().trim();
       const calories = parseInt(caloriesText.replace(/[^0-9]/g, ''), 10) || 0;
