@@ -127,35 +127,41 @@ export function MenuCard({ menu }: MenuCardProps) {
           )}
         </div>
       </CardHeader>
-      <CardContent className="p-3 pt-0 space-y-1.5">
+      <CardContent className="flex flex-1 flex-col gap-1.5 p-3 pt-0">
         <p className="text-xs text-muted-foreground line-clamp-2">
           {menu.description || "(=ↀωↀ=)"}
         </p>
-        <Separator />
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1 text-xs">
-            {menu.calories > 0 ? (
-              <>
-                <Flame className="h-3 w-3 text-orange-500" />
+        {/* 설명 줄 수가 달라도 구분선·칼로리·하트는 카드 하단에 고정 */}
+        <div className="mt-auto space-y-1.5">
+          <Separator />
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1 text-xs">
+              {menu.calories > 0 ? (
+                <>
+                  <Flame className="h-3 w-3 text-orange-500" />
+                  <span className="text-muted-foreground">
+                    {menu.calories.toLocaleString()} kcal
+                  </span>
+                </>
+              ) : (
                 <span className="text-muted-foreground">
-                  {menu.calories.toLocaleString()} kcal
+                  맛잇게 먹으면 0칼로리 다용~
                 </span>
-              </>
-            ) : (
-              <span className="text-muted-foreground">
-                맛잇게 먹으면 0칼로리 다용~
+              )}
+            </div>
+            <div className="flex items-center gap-1 text-xs text-muted-foreground">
+              <Heart
+                className={cn(
+                  "h-4 w-4",
+                  isLiking && "fill-red-500 text-red-500"
+                )}
+              />
+              <span>
+                {(menu.likeCount || 0) +
+                  (isLiking && !menu.liked ? 1 : 0) -
+                  (!isLiking && menu.liked ? 1 : 0)}
               </span>
-            )}
-          </div>
-          <div className="flex items-center gap-1 text-xs text-muted-foreground">
-            <Heart
-              className={cn("h-4 w-4", isLiking && "fill-red-500 text-red-500")}
-            />
-            <span>
-              {(menu.likeCount || 0) +
-                (isLiking && !menu.liked ? 1 : 0) -
-                (!isLiking && menu.liked ? 1 : 0)}
-            </span>
+            </div>
           </div>
         </div>
       </CardContent>
