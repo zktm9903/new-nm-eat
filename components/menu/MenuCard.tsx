@@ -115,7 +115,7 @@ export function MenuCard({ menu }: MenuCardProps) {
           className="object-cover"
         />
       </div>
-      <CardHeader className="p-3 pb-2">
+      <CardHeader className="p-3 pb-1 gap-0">
         <div className="flex items-start justify-between gap-2">
           <h3 className="text-sm font-semibold leading-tight line-clamp-2">
             {menu.name}
